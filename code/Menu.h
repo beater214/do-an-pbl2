@@ -447,10 +447,10 @@ void xuLyDongBoSauKhiThemPhong(LinkedList<PhongTro*>& dsChuaHD, QuanLyPhong& qlP
     datMau(MAU_DO_SANG, 0);
     cout << "\n  ╔═══════════════════════════════════════════════════════════════════════════╗\n";
     cout << "  ║ ";
-    datMau(MAU_VANG_SANG, 0);
-    cout << "   ⚠️  CẢNH BÁO: CÓ " << dsChuaHD.size() << " PHÒNG 'ĐÃ THUÊ' NHƯNG CHƯA CÓ HỢP ĐỒNG ĐỒNG BỘ!     ";
+    string msgCanhBao = "⚠️  CẢNH BÁO: CÓ " + to_string(dsChuaHD.size()) + " PHÒNG 'ĐÃ THUÊ' CHƯA CÓ HỢP ĐỒNG!";
+    inCanGiua(msgCanhBao, 73, MAU_VANG_SANG, 0);
     datMau(MAU_DO_SANG, 0);
-    cout << "║\n";
+    cout << " ║\n";
     cout << "  ╚═══════════════════════════════════════════════════════════════════════════╝\n";
     khoiPhucMau();
     cout << "  Cac phong vua them dang can cap nhat hop dong:\n";

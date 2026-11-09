@@ -79,7 +79,7 @@ void hienThiBangPhongTro(const LinkedList<PhongTro*>& ds, const QuanLyHopDong& q
         cout << " │\n";
         khoiPhucMau();
         datMau(MAU_XANH_NGOC_SANG, 0);
-        cout << "└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
+        cout << "└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
         khoiPhucMau();
     } else {
         int stt = 0;
@@ -337,7 +337,7 @@ void hienThiBangHopDong(const LinkedList<HopDongThue>& ds, const QuanLyNguoiThue
         cout << " │\n";
         khoiPhucMau();
         datMau(MAU_XANH_NGOC_SANG, 0);
-        cout << "└───────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
+        cout << "└───────────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
         khoiPhucMau();
     } else {
         int stt = 0;
@@ -554,7 +554,7 @@ void hienThiBangKhachChuaDongTien(const LinkedList<ThongTinChuaDongTien>& ds, in
         cout << " │\n";
         khoiPhucMau();
         datMau(MAU_DO_SANG, 0);
-        cout << "└───────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
+        cout << "└───────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
         khoiPhucMau();
     } else {
         int stt = 0;
@@ -636,7 +636,7 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     datMau(MAU_TRANG_SANG, 0);
     inCanhTrai("1. Doanh thu tiền phòng trọ :", 32);
     datMau(MAU_VANG_SANG, 0);
-    inCanhPhai(dinhDangTien((long long)tongPhong) + " VND", 38);
+    inCanhPhai(dinhDangTien((long long)tongPhong) + " VND", 40);
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "  ║\n";
 
@@ -645,7 +645,7 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     datMau(MAU_TRANG_SANG, 0);
     inCanhTrai("2. Doanh thu tiền điện       :", 32);
     datMau(MAU_VANG_SANG, 0);
-    inCanhPhai(dinhDangTien((long long)tongDien) + " VND", 38);
+    inCanhPhai(dinhDangTien((long long)tongDien) + " VND", 40);
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "  ║\n";
 
@@ -654,7 +654,7 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     datMau(MAU_TRANG_SANG, 0);
     inCanhTrai("3. Doanh thu tiền nước       :", 32);
     datMau(MAU_VANG_SANG, 0);
-    inCanhPhai(dinhDangTien((long long)tongNuoc) + " VND", 38);
+    inCanhPhai(dinhDangTien((long long)tongNuoc) + " VND", 40);
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "  ║\n";
 
@@ -667,7 +667,7 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     datMau(MAU_XANH_LA_SANG, 0);
     inCanhTrai("➔ TỔNG CỘNG DOANH THU THÁNG :", 32);
     datMau(MAU_XANH_LA_SANG, 0);
-    inCanhPhai(dinhDangTien((long long)tongCong) + " VND", 38);
+    inCanhPhai(dinhDangTien((long long)tongCong) + " VND", 40);
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "  ║\n";
 
@@ -706,7 +706,7 @@ void hienThiBangTienDienCao(const LinkedList<HoaDon>& ds, const QuanLyPhong& qlP
         cout << " │\n";
         khoiPhucMau();
         datMau(MAU_VANG_CAM, 0);
-        cout << "└────────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
+        cout << "└────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
         khoiPhucMau();
     } else {
         int stt = 0;
@@ -999,7 +999,7 @@ void hienThiBangTinhTrangThanhToanCacPhong(const LinkedList<ThongTinTinhTrangPho
         cout << " │\n";
         khoiPhucMau();
         datMau(MAU_XANH_NGOC_SANG, 0);
-        cout << "└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
+        cout << "└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘\n";
         khoiPhucMau();
     } else {
         int soPhongDaThu = 0;
@@ -1071,14 +1071,14 @@ void hienThiBangTinhTrangThanhToanCacPhong(const LinkedList<ThongTinTinhTrangPho
 
         cout << "\n";
         datMau(MAU_XANH_NGOC_SANG, 0);
-        cout << "╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗\n";
+        cout << "╔════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗\n";
         cout << "║ ";
         datMau(MAU_VANG_SANG, 0);
         string headerCongNo = "[TỔNG HỢP CÔNG NỢ THÁNG " + (thang < 10 ? string("0") : string("")) + to_string(thang) + "/" + to_string(nam) + "]:";
         inCanhTrai(headerCongNo, 150);
         datMau(MAU_XANH_NGOC_SANG, 0);
         cout << " ║\n";
-        cout << "╠══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣\n";
+        cout << "╠════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣\n";
         cout << "║ ";
         datMau(MAU_TRANG_SANG, 0);
         string strSoP = "- Tổng số phòng đang thuê: " + to_string(ds.size()) + " phòng";
@@ -1097,7 +1097,7 @@ void hienThiBangTinhTrangThanhToanCacPhong(const LinkedList<ThongTinTinhTrangPho
         inCanhTrai(strConNo, 150);
         datMau(MAU_XANH_NGOC_SANG, 0);
         cout << " ║\n";
-        cout << "╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝\n";
+        cout << "╚════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝\n";
         khoiPhucMau();
     }
 }
