@@ -3,12 +3,7 @@
 
 using namespace std;
 
-// ================================================================
-//  HE THONG DOC GHI FILE TXT (DATA PERSISTENCE)
-// ================================================================
-
-// Tu dong tim duong dan den thu muc data (Ho tro ca khi chay tu project/, tu code/, hoac double-click exe)
-inline string timDuongDanThuMucData() {
+string timDuongDanThuMucData() {
     ifstream f1("data/phongtro.txt");
     if (f1.is_open()) {
         f1.close();
@@ -20,7 +15,6 @@ inline string timDuongDanThuMucData() {
         return "../data/";
     }
 
-    // Thu tim theo vi tri thuc te cua file exe tren Windows (ho tro double click ngoai Explorer)
     char buffer[MAX_PATH];
     if (GetModuleFileNameA(NULL, buffer, MAX_PATH) > 0) {
         string exePath(buffer);
@@ -42,7 +36,7 @@ inline string timDuongDanThuMucData() {
     return "data/";
 }
 
-inline bool docTatCaDuLieu(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue,
+bool docTatCaDuLieu(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue,
                           QuanLyHopDong& qlHopDong, QuanLyHoaDon& qlHoaDon,
                           const string& thuMucData = "") {
     string dir = thuMucData.empty() ? timDuongDanThuMucData() : thuMucData;
@@ -53,7 +47,7 @@ inline bool docTatCaDuLieu(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue,
     return okP && okNT && okHD && okBL;
 }
 
-inline bool luuTatCaDuLieu(const QuanLyPhong& qlPhong, const QuanLyNguoiThue& qlNguoiThue,
+bool luuTatCaDuLieu(const QuanLyPhong& qlPhong, const QuanLyNguoiThue& qlNguoiThue,
                           const QuanLyHopDong& qlHopDong, const QuanLyHoaDon& qlHoaDon,
                           const string& thuMucData = "") {
     string dir = thuMucData.empty() ? timDuongDanThuMucData() : thuMucData;
@@ -64,7 +58,7 @@ inline bool luuTatCaDuLieu(const QuanLyPhong& qlPhong, const QuanLyNguoiThue& ql
     return okP && okNT && okHD && okBL;
 }
 
-inline void khoiTaoDuLieuMau(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue,
+void khoiTaoDuLieuMau(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue,
                             QuanLyHopDong& qlHopDong, QuanLyHoaDon& qlHoaDon) {
     qlPhong.themPhongTro(new PhongTroThuong(101, "Phong 101", "Da thue", "20m2", 1500000.0, true));
     qlPhong.themPhongTro(new PhongTroThuong(102, "Phong 102", "Con trong", "22m2", 1800000.0, false));

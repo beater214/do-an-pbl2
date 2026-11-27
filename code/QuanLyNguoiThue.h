@@ -34,17 +34,6 @@ public:
         }
     }
 
-    void capNhatThongTin(NguoiThue* nguoiThue) {
-        if (nguoiThue == nullptr) return;
-        for (auto it = danhSachNguoiThue.begin(); it != danhSachNguoiThue.end(); ++it) {
-            if ((*it)->getMaNguoiThue() == nguoiThue->getMaNguoiThue()) {
-                delete *it;
-                *it = nguoiThue;
-                return;
-            }
-        }
-    }
-
     const LinkedList<NguoiThue*>& layDanhSachNguoiThue() const { return danhSachNguoiThue; }
 
     NguoiThue* timKiemNguoiThue(int maNguoiThue) const {
@@ -73,7 +62,6 @@ public:
                     danhSachNguoiThue.push_back(new NguoiThue(ma, hoTen, ns, sdt));
                 }
             } catch (...) {
-                // Bo qua dong du lieu sai cu phap
             }
         }
         fin.close();

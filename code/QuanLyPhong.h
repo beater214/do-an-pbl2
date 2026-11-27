@@ -34,17 +34,6 @@ public:
         }
     }
 
-    void capNhatThongTin(PhongTro* phongTro) {
-        if (phongTro == nullptr) return;
-        for (auto it = danhSachPhong.begin(); it != danhSachPhong.end(); ++it) {
-            if ((*it)->getMaPhong() == phongTro->getMaPhong()) {
-                delete *it;
-                *it = phongTro;
-                return;
-            }
-        }
-    }
-
     const LinkedList<PhongTro*>& layDanhSachPhong() const { return danhSachPhong; }
 
     PhongTro* timKiemPhongTro(int maPhong) const {
@@ -100,11 +89,6 @@ public:
     // ------------------------------------------------------------
     //  CAC PHUONG THUC SAP XEP (THUAT TOAN INTERCHANGE SORT)
     // ------------------------------------------------------------
-    template <typename Compare>
-    void sapXep(Compare cmp) {
-        danhSachPhong.sort(cmp);
-    }
-
     void sapXepTheoDienTich(bool tangDan = true) {
         if (tangDan) {
             danhSachPhong.sort([](const PhongTro* a, const PhongTro* b) {
@@ -158,7 +142,6 @@ public:
                     }
                 }
             } catch (...) {
-                // Bo qua dong du lieu sai cu phap de tranh crash chuong trinh
             }
         }
         fin.close();

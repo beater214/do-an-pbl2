@@ -3,9 +3,6 @@
 
 using namespace std;
 
-// ================================================================
-//  CLASS: PhongTro (abstract)
-// ================================================================
 class PhongTro {
 protected:
     int maPhong;
@@ -17,8 +14,7 @@ protected:
 public:
     static double chuyenDienTichSangSo(const string& s) {
         try {
-            size_t idx = 0;
-            double val = stod(s, &idx);
+            double val = stod(s);
             return val > 0 ? val : 20.0;
         } catch (...) {
             return 20.0;
@@ -58,30 +54,10 @@ public:
     }
     double getGiaThue() const { return giaThue; }
 
-    void setMaPhong(int maPhong) {
-        if (maPhong <= 0) throw LoiDoiSo("Ma phong phai la so nguyen duong (> 0)!");
-        this->maPhong = maPhong;
-    }
-    void setTenPhong(const string& tenPhong) {
-        if (tenPhong.empty()) throw LoiDoiSo("Ten phong khong duoc de trong!");
-        this->tenPhong = tenPhong;
-    }
     void setTinhTrang(const string& tinhTrangMoi) { this->tinhTrang = tinhTrangMoi; }
-    void setDienTich(double dienTich) {
-        if (dienTich <= 0) throw LoiDoiSo("Dien tich phai lon hon 0 m2!");
-        this->dienTich = dienTich;
-    }
-    void setDienTich(const string& sDienTich) {
-        this->dienTich = chuyenDienTichSangSo(sDienTich);
-    }
-    void setGiaThue(double giaMoi) {
-        if (giaMoi <= 0) throw LoiDoiSo("Gia thue phai lon hon 0 VND!");
-        this->giaThue = giaMoi;
-    }
 
     virtual double tinhGiaThue() const = 0;
     virtual void xuat(ostream& os = cout) const = 0;
-    virtual string toString() const = 0;
     virtual string toFileString() const = 0;
 
     friend ostream& operator<<(ostream& os, const PhongTro& pt) {
@@ -90,9 +66,6 @@ public:
     }
 };
 
-// ================================================================
-//  CLASS: PhongTroThuong
-// ================================================================
 class PhongTroThuong : public PhongTro {
 private:
     bool coGac;
@@ -104,7 +77,6 @@ public:
         : PhongTro(maPhong, tenPhong, tinhTrang, dienTich, giaThue), coGac(coGac) {}
 
     bool getCoGac() const { return coGac; }
-    void setCoGac(bool coGac) { this->coGac = coGac; }
 
     double tinhGiaThue() const override { return giaThue; }
 
@@ -116,20 +88,12 @@ public:
            << " | Tong gia: " << (long long)tinhGiaThue() << "]";
     }
 
-    string toString() const override {
-        return "Phong Thuong [Ma: " + to_string(maPhong) + " | Ten: " + tenPhong + "]";
-    }
-
     string toFileString() const override {
-        // THUONG|maPhong|tenPhong|tinhTrang|dienTich|giaThue|coGacLung
         return "THUONG|" + to_string(maPhong) + "|" + tenPhong + "|" + tinhTrang + "|" +
                getDienTichStr() + "|" + to_string((long long)giaThue) + "|" + (coGac ? "1" : "0");
     }
 };
 
-// ================================================================
-//  CLASS: PhongTroVip
-// ================================================================
 class PhongTroVip : public PhongTro {
 private:
     double phiDichVu;
@@ -139,9 +103,6 @@ public:
         : PhongTro(maPhong, tenPhong, tinhTrang, dienTich, giaThue), phiDichVu(phiDichVu) {}
     PhongTroVip(int maPhong, const string& tenPhong, const string& tinhTrang, const string& dienTich, double giaThue, double phiDichVu = 0.0)
         : PhongTro(maPhong, tenPhong, tinhTrang, dienTich, giaThue), phiDichVu(phiDichVu) {}
-
-    double getPhiDichVu() const { return phiDichVu; }
-    void setPhiDichVu(double phiDichVu) { this->phiDichVu = phiDichVu; }
 
     double tinhGiaThue() const override { return giaThue + phiDichVu; }
 
@@ -153,12 +114,8 @@ public:
            << " | Tong gia: " << (long long)tinhGiaThue() << "]";
     }
 
-    string toString() const override {
-        return "Phong VIP [Ma: " + to_string(maPhong) + " | Ten: " + tenPhong + "]";
-    }
-
     string toFileString() const override {
-        // VIP|maPhong|tenPhong|tinhTrang|dienTich|giaThue|phiDichVu
+        //// VIP|maPhong|tenPhong|tinhTrang|dienTich|giaThue|phiDichVu
         return "VIP|" + to_string(maPhong) + "|" + tenPhong + "|" + tinhTrang + "|" +
                getDienTichStr() + "|" + to_string((long long)giaThue) + "|" + to_string((long long)phiDichVu);
     }

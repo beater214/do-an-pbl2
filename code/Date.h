@@ -3,9 +3,6 @@
 
 using namespace std;
 
-// ================================================================
-//  CLASS: Date
-// ================================================================
 class Date {
 private:
     int ngay, thang, nam;
@@ -37,29 +34,8 @@ public:
         this->nam = nam;
     }
 
-    int getNgay() const { return ngay; }
     int getThang() const { return thang; }
     int getNam() const { return nam; }
-
-    void setNgay(int ngay) {
-        kiemTraHopLe(ngay, this->thang, this->nam);
-        this->ngay = ngay;
-    }
-    void setThang(int thang) {
-        kiemTraHopLe(this->ngay, thang, this->nam);
-        this->thang = thang;
-    }
-    void setNam(int nam) {
-        kiemTraHopLe(this->ngay, this->thang, nam);
-        this->nam = nam;
-    }
-
-    void xuat() const {
-        if (ngay < 10) cout << "0";
-        cout << ngay << "/";
-        if (thang < 10) cout << "0";
-        cout << thang << "/" << nam;
-    }
 
     string toString() const {
         string s = "";
@@ -70,7 +46,6 @@ public:
         return s;
     }
 
-    // Chuyen chuoi "dd/mm/yyyy" hoac "d/m/y" thanh doi tuong Date
     static Date fromString(const string& s) {
         try {
             int d = 1, m = 1, y = 2000;
@@ -89,9 +64,6 @@ public:
     bool operator==(const Date& other) const {
         return ngay == other.ngay && thang == other.thang && nam == other.nam;
     }
-    bool operator!=(const Date& other) const {
-        return !(*this == other);
-    }
     bool operator<(const Date& other) const {
         if (nam != other.nam) return nam < other.nam;
         if (thang != other.thang) return thang < other.thang;
@@ -100,23 +72,10 @@ public:
     bool operator<=(const Date& other) const {
         return *this < other || *this == other;
     }
-    bool operator>(const Date& other) const {
-        return other < *this;
-    }
     bool operator>=(const Date& other) const {
         return other <= *this;
     }
 
-    // Tinh so tuoi tinh den ngayMoc
-    int tinhTuoi(const Date& ngayMoc) const {
-        int tuoi = ngayMoc.nam - nam;
-        if (ngayMoc.thang < thang || (ngayMoc.thang == thang && ngayMoc.ngay < ngay)) {
-            tuoi--;
-        }
-        return tuoi;
-    }
-
-    // Cong them so thang
     Date congThang(int soThang) const {
         int d = ngay;
         int m = thang + soThang;
@@ -134,10 +93,5 @@ public:
         if (d.thang < 10) os << "0";
         os << d.thang << "/" << d.nam;
         return os;
-    }
-
-    friend istream& operator>>(istream& is, Date& d) {
-        is >> d.ngay >> d.thang >> d.nam;
-        return is;
     }
 };

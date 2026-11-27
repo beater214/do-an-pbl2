@@ -5,9 +5,6 @@
 
 using namespace std;
 
-// ================================================================
-//  HAM TIEN ICH CO BAN & DINH DANG
-// ================================================================
 void xoaManHinh() {
     khoiPhucMau();
     system("cls");
@@ -19,8 +16,7 @@ void xoaBoDem() {
     getline(cin, rac);
 }
 
-// Dinh dang so tien sang chuoi co cham phan cach hang nghin (vd: 2500000 -> 2.500.000)
-inline string dinhDangTien(long long tien) {
+string dinhDangTien(long long tien) {
     if (tien == 0) return "0";
     bool am = false;
     if (tien < 0) {
@@ -51,9 +47,6 @@ void inThongBaoLoi(const string& msg) {
     inHopThongBaoLoi(msg);
 }
 
-// ================================================================
-//  1. BANG HIEN THI PHONG TRO
-// ================================================================
 void hienThiBangPhongTro(const LinkedList<PhongTro*>& ds, const QuanLyHopDong& qlHopDong, const QuanLyNguoiThue& qlNguoiThue) {
     cout << "\n";
     datMau(MAU_XANH_NGOC_SANG, 0);
@@ -117,7 +110,6 @@ void hienThiBangPhongTro(const LinkedList<PhongTro*>& ds, const QuanLyHopDong& q
             datMau(MAU_XANH_NGOC_SANG, 0);
             cout << " │ ";
 
-            // Tô màu trạng thái phòng
             if (pt->getTinhTrang() == "Con trong") {
                 datMau(MAU_XANH_LA_SANG, 0);
                 inCanhTrai("Còn trống", 10);
@@ -155,82 +147,6 @@ void hienThiBangPhongTro(const LinkedList<PhongTro*>& ds, const QuanLyHopDong& q
     khoiPhucMau();
 }
 
-void hienThiBangPhongTro(const LinkedList<PhongTro*>& ds) {
-    cout << "\n";
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << "┌──────┬──────────────────────┬────────────┬───────────┬─────────────────┬─────────────────┐\n";
-    cout << "│ ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanhTrai("MÃ", 4);    cout << " │ ";
-    inCanhTrai("TÊN PHÒNG", 20); cout << " │ ";
-    inCanhTrai("TÌNH TRẠNG", 10); cout << " │ ";
-    inCanhTrai("DIỆN TÍCH", 9);  cout << " │ ";
-    inCanhPhai("GIÁ GỐC (VND)", 15); cout << " │ ";
-    inCanhPhai("TỔNG GIÁ (VND)", 15);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "├──────┼──────────────────────┼────────────┼───────────┼─────────────────┼─────────────────┤\n";
-    khoiPhucMau();
-
-    if (ds.empty()) {
-        datMau(MAU_XAM_SANG, 0);
-        cout << "│ ";
-        inCanhTrai("Danh sách phòng trọ hiện đang trống!", 88);
-        cout << " │\n";
-        khoiPhucMau();
-        datMau(MAU_XANH_NGOC_SANG, 0);
-        cout << "└──────────────────────────────────────────────────────────────────────────────────────────┘\n";
-        khoiPhucMau();
-    } else {
-        int stt = 0;
-        for (PhongTro* pt : ds) {
-            stt++;
-            int mauChu = (stt % 2 == 1) ? MAU_TRANG_SANG : MAU_XAM_SANG;
-            datMau(MAU_XANH_NGOC_SANG, 0);
-            cout << "│ ";
-            datMau(mauChu, 0);
-            inCanhTrai(to_string(pt->getMaPhong()), 4);
-            datMau(MAU_XANH_NGOC_SANG, 0);
-            cout << " │ ";
-            datMau(mauChu, 0);
-            inCanhTrai(pt->getTenPhong(), 20);
-            datMau(MAU_XANH_NGOC_SANG, 0);
-            cout << " │ ";
-
-            if (pt->getTinhTrang() == "Con trong") {
-                datMau(MAU_XANH_LA_SANG, 0);
-                inCanhTrai("Còn trống", 10);
-            } else {
-                datMau(MAU_VANG_CAM, 0);
-                inCanhTrai("Đã thuê", 10);
-            }
-
-            datMau(MAU_XANH_NGOC_SANG, 0);
-            cout << " │ ";
-            datMau(mauChu, 0);
-            inCanhTrai(pt->getDienTichStr(), 9);
-            datMau(MAU_XANH_NGOC_SANG, 0);
-            cout << " │ ";
-            datMau(MAU_VANG_SANG, 0);
-            inCanhPhai(dinhDangTien((long long)pt->getGiaThue()), 15);
-            datMau(MAU_XANH_NGOC_SANG, 0);
-            cout << " │ ";
-            datMau(MAU_VANG_SANG, 0);
-            inCanhPhai(dinhDangTien((long long)pt->tinhGiaThue()), 15);
-            datMau(MAU_XANH_NGOC_SANG, 0);
-            cout << " │\n";
-            khoiPhucMau();
-        }
-        datMau(MAU_XANH_NGOC_SANG, 0);
-        cout << "└──────┴──────────────────────┴────────────┴───────────┴─────────────────┴─────────────────┘\n";
-        khoiPhucMau();
-    }
-    khoiPhucMau();
-}
-
-// ================================================================
-//  2. BANG HIEN THI NGUOI THUE
-// ================================================================
 void hienThiBangNguoiThue(const LinkedList<NguoiThue*>& ds, const QuanLyHopDong& qlHopDong) {
     cout << "\n";
     datMau(MAU_XANH_NGOC_SANG, 0);
@@ -304,14 +220,6 @@ void hienThiBangNguoiThue(const LinkedList<NguoiThue*>& ds, const QuanLyHopDong&
     khoiPhucMau();
 }
 
-void hienThiBangNguoiThue(const LinkedList<NguoiThue*>& ds) {
-    QuanLyHopDong dummyHD;
-    hienThiBangNguoiThue(ds, dummyHD);
-}
-
-// ================================================================
-//  3. BANG HIEN THI HOP DONG THUE
-// ================================================================
 void hienThiBangHopDong(const LinkedList<HopDongThue>& ds, const QuanLyNguoiThue& qlNguoiThue) {
     cout << "\n";
     datMau(MAU_XANH_NGOC_SANG, 0);
@@ -394,14 +302,6 @@ void hienThiBangHopDong(const LinkedList<HopDongThue>& ds, const QuanLyNguoiThue
     khoiPhucMau();
 }
 
-void hienThiBangHopDong(const LinkedList<HopDongThue>& ds) {
-    QuanLyNguoiThue dummyNT;
-    hienThiBangHopDong(ds, dummyNT);
-}
-
-// ================================================================
-//  4. BANG HIEN THI HOA DON THANH TOAN
-// ================================================================
 void hienThiBangHoaDon(const LinkedList<HoaDon>& ds, double tongDoanhThu, const QuanLyNguoiThue& qlNguoiThue) {
     cout << "\n";
     datMau(MAU_XANH_NGOC_SANG, 0);
@@ -513,14 +413,6 @@ void hienThiBangHoaDon(const LinkedList<HoaDon>& ds, double tongDoanhThu, const 
     khoiPhucMau();
 }
 
-void hienThiBangHoaDon(const LinkedList<HoaDon>& ds, double tongDoanhThu) {
-    QuanLyNguoiThue dummyNT;
-    hienThiBangHoaDon(ds, tongDoanhThu, dummyNT);
-}
-
-// ================================================================
-//  5. BANG DANH SACH KHACH CHUA DONG TIEN
-// ================================================================
 struct ThongTinChuaDongTien {
     int maNguoiThue;
     string hoTen;
@@ -610,9 +502,6 @@ void hienThiBangKhachChuaDongTien(const LinkedList<ThongTinChuaDongTien>& ds, in
     }
 }
 
-// ================================================================
-//  6. BAO CAO DOANH THU THANG (THE THE DANG HOP THOAI CARD)
-// ================================================================
 void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double tongDien, double tongNuoc, double tongCong) {
     cout << "\n";
     int innerWidth = 76;
@@ -631,7 +520,6 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     for (int i = 0; i < innerWidth; ++i) cout << "═";
     cout << "╣\n";
 
-    // Hang 1
     cout << "  ║  ";
     datMau(MAU_TRANG_SANG, 0);
     inCanhTrai("1. Doanh thu tiền phòng trọ :", 32);
@@ -640,7 +528,6 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "  ║\n";
 
-    // Hang 2
     cout << "  ║  ";
     datMau(MAU_TRANG_SANG, 0);
     inCanhTrai("2. Doanh thu tiền điện       :", 32);
@@ -649,7 +536,6 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "  ║\n";
 
-    // Hang 3
     cout << "  ║  ";
     datMau(MAU_TRANG_SANG, 0);
     inCanhTrai("3. Doanh thu tiền nước       :", 32);
@@ -662,7 +548,6 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     for (int i = 0; i < innerWidth; ++i) cout << "═";
     cout << "╣\n";
 
-    // Hang Tong
     cout << "  ║  ";
     datMau(MAU_XANH_LA_SANG, 0);
     inCanhTrai("➔ TỔNG CỘNG DOANH THU THÁNG :", 32);
@@ -677,9 +562,6 @@ void hienThiThongKeDoanhThuThang(int thang, int nam, double tongPhong, double to
     khoiPhucMau();
 }
 
-// ================================================================
-//  7. BANG PHONG CO TIEN DIEN CAO
-// ================================================================
 void hienThiBangTienDienCao(const LinkedList<HoaDon>& ds, const QuanLyPhong& qlPhong, const QuanLyNguoiThue& qlNguoiThue, double mucTien) {
     (void)mucTien;
     cout << "\n";
@@ -768,9 +650,6 @@ void hienThiBangTienDienCao(const LinkedList<HoaDon>& ds, const QuanLyPhong& qlP
     }
 }
 
-// ================================================================
-//  8. SO THEO DOI THANH TOAN TUNG THANG CUA PHONG
-// ================================================================
 void hienThiSoTheoDoiThanhToanPhong(int maPhong, const string& tenPhong, const string& tenNT, const string& sdtNT,
                                    const HopDongThue& hd, const QuanLyHoaDon& qlHoaDon,
                                    int thangHienTai, int namHienTai) {
@@ -925,7 +804,6 @@ void hienThiSoTheoDoiThanhToanPhong(int maPhong, const string& tenPhong, const s
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "└─────┴─────────┴──────────────────────┴────────────┴────────────┴────────────────┴────────────────┴────────────────┴─────────────────────┘\n";
 
-    // Tong ket (dong bo kich thuoc voi bang va the tieu de)
     cout << "\n";
     datMau(MAU_XANH_NGOC_SANG, 0);
     cout << "╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗\n";
@@ -957,9 +835,6 @@ void hienThiSoTheoDoiThanhToanPhong(int maPhong, const string& tenPhong, const s
     khoiPhucMau();
 }
 
-// ================================================================
-//  9. BANG TINH TRANG THANH TOAN TAT CA CAC PHONG TRONG THANG
-// ================================================================
 struct ThongTinTinhTrangPhongThang {
     int maPhong;
     string tenPhong;
@@ -1100,212 +975,4 @@ void hienThiBangTinhTrangThanhToanCacPhong(const LinkedList<ThongTinTinhTrangPho
         cout << "╚════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝\n";
         khoiPhucMau();
     }
-}
-
-// ================================================================
-//  10. IN THONG TIN DANG THE CARD (PHIEU IN / BIEN LAI DO HOA)
-// ================================================================
-
-// In card chi tiet mot phong tro
-void inCardPhongTro(const PhongTro* pt) {
-    if (pt == nullptr) return;
-    cout << "\n";
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << "  ┌─────────────────────────────────────────────────────────────┐\n";
-    cout << "  │ ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanGiua("THÔNG TIN CHI TIẾT PHÒNG TRỌ", 59, MAU_VANG_SANG, 0);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  ├─────────────────────────────────────────────────────────────┤\n";
-    cout << "  │  Mã phòng    : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(to_string(pt->getMaPhong()), 44);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Tên phòng   : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(pt->getTenPhong(), 44);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Tình trạng  : ";
-    if (pt->getTinhTrang() == "Con trong") {
-        datMau(MAU_XANH_LA_SANG, 0);
-        inCanhTrai("Còn trống (Chưa có người thuê)", 44);
-    } else {
-        datMau(MAU_VANG_CAM, 0);
-        inCanhTrai("Đã thuê (Đang có người thuê)", 44);
-    }
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Diện tích   : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(pt->getDienTichStr(), 44);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Giá thuê gốc: ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanhTrai(dinhDangTien((long long)pt->getGiaThue()) + " VND", 44);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Tổng giá    : ";
-    datMau(MAU_XANH_LA_SANG, 0);
-    inCanhTrai(dinhDangTien((long long)pt->tinhGiaThue()) + " VND", 44);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  └─────────────────────────────────────────────────────────────┘\n";
-    khoiPhucMau();
-}
-
-// In card chi tiet mot nguoi thue
-void inCardNguoiThue(const NguoiThue* nt) {
-    if (nt == nullptr) return;
-    cout << "\n";
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << "  ┌─────────────────────────────────────────────────────────────┐\n";
-    cout << "  │ ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanGiua("THÔNG TIN KHÁCH HÀNG (NGƯỜI THUÊ)", 59, MAU_VANG_SANG, 0);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  ├─────────────────────────────────────────────────────────────┤\n";
-    cout << "  │  Mã khách hàng: ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(to_string(nt->getMaNguoiThue()), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Họ và tên    : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(nt->getHoTen(), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Ngày sinh    : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(nt->getNgaySinh().toString(), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Số điện thoại: ";
-    datMau(MAU_XANH_LA_SANG, 0);
-    inCanhTrai(nt->getSoDienThoai(), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  └─────────────────────────────────────────────────────────────┘\n";
-    khoiPhucMau();
-}
-
-// In card chi tiet mot hop dong
-void inCardHopDong(const HopDongThue& hd, const string& tenNT = "") {
-    if (hd.getMaHopDong() == 0) return;
-    cout << "\n";
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << "  ┌─────────────────────────────────────────────────────────────┐\n";
-    cout << "  │ ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanGiua("THÔNG TIN HỢP ĐỒNG THUÊ PHÒNG", 59, MAU_VANG_SANG, 0);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  ├─────────────────────────────────────────────────────────────┤\n";
-    cout << "  │  Mã hợp đồng  : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(to_string(hd.getMaHopDong()), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Mã phòng     : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(to_string(hd.getMaPhong()), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Người thuê   : ";
-    datMau(MAU_TRANG_SANG, 0);
-    string ntStr = (tenNT.empty() ? "" : (tenNT + " ")) + "(Mã: " + to_string(hd.getMaNguoiThue()) + ")";
-    inCanhTrai(ntStr, 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Ngày bắt đầu : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(hd.getNgayLap().toString(), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Ngày kết thúc: ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(hd.getNgayKetThuc().toString(), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Thời hạn thuê: ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(to_string(hd.getThoiHan()) + " tháng", 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Giá thuê     : ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanhTrai(dinhDangTien((long long)hd.getGiaThue()) + " VND/tháng", 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  └─────────────────────────────────────────────────────────────┘\n";
-    khoiPhucMau();
-}
-
-// In phieu thu hoa don chi tiet dang bien lai giay
-void inPhieuThuHoaDon(const HoaDon& hd, const string& tenPhong = "", const string& tenNT = "") {
-    cout << "\n";
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << "  ┌─────────────────────────────────────────────────────────────┐\n";
-    cout << "  │ ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanGiua("PHIẾU THU TIỀN PHÒNG TRỌ", 59, MAU_VANG_SANG, 0);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │ ";
-    string subH = "MÃ HÓA ĐƠN: " + hd.getMaHoaDon();
-    inCanGiua(subH, 59, MAU_TRANG_SANG, 0);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  ├─────────────────────────────────────────────────────────────┤\n";
-    cout << "  │  Phòng trọ    : ";
-    datMau(MAU_TRANG_SANG, 0);
-    string pStr = (tenPhong.empty() ? ("Phòng " + to_string(hd.getMaPhong())) : tenPhong) + " (Mã: " + to_string(hd.getMaPhong()) + ")";
-    inCanhTrai(pStr, 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Khách thuê   : ";
-    datMau(MAU_TRANG_SANG, 0);
-    string ntStr = (tenNT.empty() ? ("Mã NT: " + to_string(hd.getMaNguoiThue())) : (tenNT + " (Mã: " + to_string(hd.getMaNguoiThue()) + ")"));
-    inCanhTrai(ntStr, 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Kỳ thanh toán: ";
-    datMau(MAU_XANH_LA_SANG, 0);
-    inCanhTrai(hd.getKyThanhToan(), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  Ngày lập HĐ  : ";
-    datMau(MAU_TRANG_SANG, 0);
-    inCanhTrai(hd.getNgayLap().toString(), 43);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  ├─────────────────────────────────────────────────────────────┤\n";
-    cout << "  │  1. Tiền phòng : ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanhPhai(dinhDangTien((long long)hd.getTienPhong()) + " VND", 42);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  2. Tiền điện  : ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanhPhai(dinhDangTien((long long)hd.getTienDien()) + " VND", 42);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  │  3. Tiền nước  : ";
-    datMau(MAU_VANG_SANG, 0);
-    inCanhPhai(dinhDangTien((long long)hd.getTienNuoc()) + " VND", 42);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  ├─────────────────────────────────────────────────────────────┤\n";
-    cout << "  │ ";
-    datMau(MAU_XANH_LA_SANG, 0);
-    cout << " ➔ TỔNG TIỀN PHẢI NỘP : ";
-    inCanhPhai(dinhDangTien((long long)hd.getTongTien()) + " VND", 36);
-    datMau(MAU_XANH_NGOC_SANG, 0);
-    cout << " │\n";
-    cout << "  └─────────────────────────────────────────────────────────────┘\n";
-    khoiPhucMau();
 }

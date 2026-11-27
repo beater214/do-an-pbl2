@@ -3,9 +3,6 @@
 
 using namespace std;
 
-// ================================================================
-//  CLASS: Nguoi (abstract)
-// ================================================================
 class Nguoi {
 protected:
     string hoTen;
@@ -43,17 +40,7 @@ public:
     Date getNgaySinh() const { return ngaySinh; }
     string getSoDienThoai() const { return soDienThoai; }
 
-    void setHoTen(const string& hoTen) {
-        kiemTraHoTen(hoTen);
-        this->hoTen = hoTen;
-    }
-    void setNgaySinh(const Date& ngaySinh) { this->ngaySinh = ngaySinh; }
-    void setSoDienThoai(const string& soDienThoai) {
-        kiemTraSoDienThoai(soDienThoai);
-        this->soDienThoai = soDienThoai;
-    }
-
-    virtual void xuatThongTin(ostream& os = cout) const = 0;
+    virtual void xuatThongTin(ostream& os) const = 0;
 
     friend ostream& operator<<(ostream& os, const Nguoi& n) {
         n.xuatThongTin(os);
@@ -61,9 +48,6 @@ public:
     }
 };
 
-// ================================================================
-//  CLASS: NguoiThuePhong
-// ================================================================
 class NguoiThuePhong : public Nguoi {
 private:
     int maNguoiThue;
@@ -78,13 +62,8 @@ public:
     }
 
     int getMaNguoiThue() const { return maNguoiThue; }
-    void setMaNguoiThue(int maNguoiThue) {
-        if (maNguoiThue <= 0)
-            throw LoiDoiSo("Ma nguoi thue phai la so nguyen duong (> 0)!");
-        this->maNguoiThue = maNguoiThue;
-    }
 
-    void xuatThongTin(ostream& os = cout) const override {
+    void xuatThongTin(ostream& os) const override {
         os << "Ma NT: " << maNguoiThue
            << " | Ho ten: " << hoTen
            << " | Ngay sinh: " << ngaySinh
@@ -92,9 +71,9 @@ public:
     }
 
     string toFileString() const {
-        // MA_NT|HO_TEN|NGAY_SINH|SO_DIEN_THOAI
+        //// MA_NT|HO_TEN|NGAY_SINH|SO_DIEN_THOAI
         return to_string(maNguoiThue) + "|" + hoTen + "|" + ngaySinh.toString() + "|" + soDienThoai;
     }
 };
 
-using NguoiThue = NguoiThuePhong;
+typedef NguoiThuePhong NguoiThue;

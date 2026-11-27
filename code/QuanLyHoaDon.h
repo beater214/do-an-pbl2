@@ -139,11 +139,6 @@ public:
     // ------------------------------------------------------------
     //  CAC PHUONG THUC SAP XEP (THUAT TOAN INTERCHANGE SORT)
     // ------------------------------------------------------------
-    template <typename Compare>
-    void sapXep(Compare cmp) {
-        danhSachHoaDon.sort(cmp);
-    }
-
     void sapXepTheoNgayLap(bool tangDan = true) {
         if (tangDan) {
             danhSachHoaDon.sort([](const HoaDon& a, const HoaDon& b) {
@@ -235,7 +230,6 @@ public:
                     danhSachHoaDon.push_back(HoaDon(maHD, maP, maNT, nl, thangTT, namTT, phong, dien, nuoc));
                 }
             } catch (...) {
-                // Bo qua dong hoa don sai cu phap
             }
         }
         fin.close();

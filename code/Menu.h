@@ -3,11 +3,6 @@
 
 using namespace std;
 
-// ================================================================
-//  CAC HAM NHAP LIEU AN TOAN (LAP LAI CHO DEN KHI DUNG - TRY CATCH)
-// ================================================================
-
-// Nhap so nguyen trong khoang [minVal, maxVal], sai bat nhap lai
 int nhapSoNguyen(const string& prompt, int minVal = GIA_TRI_MIN, int maxVal = GIA_TRI_MAX) {
     while (true) {
         try {
@@ -30,7 +25,6 @@ int nhapSoNguyen(const string& prompt, int minVal = GIA_TRI_MIN, int maxVal = GI
     }
 }
 
-// Nhap so thuc lon hon minVal, sai bat nhap lai
 double nhapSoThuc(const string& prompt, double minVal = 0.0) {
     while (true) {
         try {
@@ -53,7 +47,6 @@ double nhapSoThuc(const string& prompt, double minVal = 0.0) {
     }
 }
 
-// Nhap chuoi ky tu, khong duoc de trong
 string nhapChuoi(const string& prompt, bool batBuoc = true) {
     while (true) {
         try {
@@ -77,12 +70,11 @@ string nhapChuoi(const string& prompt, bool batBuoc = true) {
     }
 }
 
-// Nhap so dien thoai (kiem tra dung 10 so, bat dau bang 0)
 string nhapSoDienThoai(const string& prompt = "➔ Nhap so dien thoai (10 chu so): ") {
     while (true) {
         try {
             string sdt = nhapChuoi(prompt);
-            Nguoi::kiemTraSoDienThoai(sdt); // Throws neu khong phai 10 so, khong bat dau bang 0
+            Nguoi::kiemTraSoDienThoai(sdt);
             return sdt;
         } catch (const NgoaiLe& e) {
             inThongBaoLoi(string("Loi: ") + e.what() + " Vui long nhap lai!");
@@ -90,7 +82,6 @@ string nhapSoDienThoai(const string& prompt = "➔ Nhap so dien thoai (10 chu so
     }
 }
 
-// Nhap ngay thang nam hop le (kiem tra ngay theo thang va nam nhuan)
 Date nhapNgayThangNam(const string& moTa = "ngay thang nam") {
     while (true) {
         try {
@@ -103,7 +94,7 @@ Date nhapNgayThangNam(const string& moTa = "ngay thang nam") {
                 xoaBoDem();
                 throw LoiDoiSo("Ngay thang nam phai la cac chu so cach nhau bang khoang trang!");
             }
-            Date::kiemTraHopLe(d, m, y); // Throws neu ngay/thang/nam bat hop ly
+            Date::kiemTraHopLe(d, m, y);
             return Date(d, m, y);
         } catch (const NgoaiLe& e) {
             inThongBaoLoi(string("Loi: ") + e.what() + " Vui long nhap lai!");
@@ -111,7 +102,6 @@ Date nhapNgayThangNam(const string& moTa = "ngay thang nam") {
     }
 }
 
-// Nhap ma phong moi (kiem tra khong duoc trung)
 int nhapMaPhongMoi(QuanLyPhong& qlPhong) {
     while (true) {
         try {
@@ -126,7 +116,6 @@ int nhapMaPhongMoi(QuanLyPhong& qlPhong) {
     }
 }
 
-// Nhap ma nguoi thue moi (kiem tra khong duoc trung)
 int nhapMaNguoiThueMoi(QuanLyNguoiThue& qlNguoiThue) {
     while (true) {
         try {
@@ -141,11 +130,6 @@ int nhapMaNguoiThueMoi(QuanLyNguoiThue& qlNguoiThue) {
     }
 }
 
-// ================================================================
-//  NGHIEP VU LIEN KET (THUE PHONG & TRA PHONG)
-// ================================================================
-
-// Lay danh sach cac phong tro dang o trang thai "Da thue" nhung chua co hop dong lien ket
 LinkedList<PhongTro*> layDanhSachPhongChuaCoHopDong(const QuanLyPhong& qlPhong, const QuanLyHopDong& qlHopDong) {
     LinkedList<PhongTro*> res;
     for (PhongTro* pt : qlPhong.layDanhSachPhong()) {
@@ -158,7 +142,6 @@ LinkedList<PhongTro*> layDanhSachPhongChuaCoHopDong(const QuanLyPhong& qlPhong, 
     return res;
 }
 
-// Thuc hien quy trinh lap hop dong va gan khach thue cho mot phong cu the
 bool lienKetHopDongChoPhong(PhongTro* pt, QuanLyNguoiThue& qlNguoiThue, QuanLyHopDong& qlHopDong) {
     if (pt == nullptr) return false;
     int maPhong = pt->getMaPhong();
@@ -169,7 +152,6 @@ bool lienKetHopDongChoPhong(PhongTro* pt, QuanLyNguoiThue& qlNguoiThue, QuanLyHo
     cout << "  ─────────────────────────────────────────────────────────────────────────\n";
     khoiPhucMau();
 
-    // 1. Chon hoac tao nguoi thue
     cout << "  [1. Thong tin khach thue]:\n";
     cout << "    [1] Chon khach thue da co trong he thong\n";
     cout << "    [2] Them khach thue moi hoan toan vao he thong\n";
@@ -215,7 +197,6 @@ bool lienKetHopDongChoPhong(PhongTro* pt, QuanLyNguoiThue& qlNguoiThue, QuanLyHo
 
     if (nt == nullptr) return false;
 
-    // 2. Lap hop dong thue
     cout << "\n  [2. Thong tin hop dong thue phong]:\n";
     int maHD = 0;
     while (true) {
@@ -265,7 +246,6 @@ bool lienKetHopDongChoPhong(PhongTro* pt, QuanLyNguoiThue& qlNguoiThue, QuanLyHo
         giaThueHD = nhapSoThuc("  ➔ Nhap gia thue hop dong moi (> 0 VND): ");
     }
 
-    // Luu hop dong va dong bo trang thai phong
     qlHopDong.themHopDong(HopDongThue(maHD, maPhong, maNT, ngayLapHD, thoiHan, giaThueHD));
     pt->setTinhTrang("Da thue");
 
@@ -305,7 +285,6 @@ void thuePhongTro(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue, QuanLyHopD
             khoiPhucMau();
         }
 
-        // 1. Chon phong can thue
         PhongTro* pt = nullptr;
         int maPhong = 0;
         bool boQua = false;
@@ -320,7 +299,6 @@ void thuePhongTro(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue, QuanLyHopD
                 if (pt == nullptr) {
                     throw LoiThucThi("Khong tim thay phong voi ma: " + to_string(maPhong));
                 }
-                // Hien thi lich su/cac hop dong hien co cua phong nay neu co
                 LinkedList<HopDongThue> dsHDCu = qlHopDong.layDanhSachHopDongTheoPhong(maPhong);
                 if (!dsHDCu.empty()) {
                     datMau(MAU_VANG_SANG, 0);
@@ -435,12 +413,6 @@ void traPhongTro(QuanLyPhong& qlPhong, QuanLyHopDong& qlHopDong, QuanLyNguoiThue
     dungManHinh();
 }
 
-void traPhongTro(QuanLyPhong& qlPhong, QuanLyHopDong& qlHopDong, QuanLyNguoiThue& qlNguoiThue) {
-    QuanLyHoaDon dummyHD;
-    traPhongTro(qlPhong, qlHopDong, qlNguoiThue, dummyHD);
-}
-
-// Xu ly dong bo sau khi them phong neu co phong da thue chua lap hop dong
 void xuLyDongBoSauKhiThemPhong(LinkedList<PhongTro*>& dsChuaHD, QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue, QuanLyHopDong& qlHopDong, QuanLyHoaDon& qlHoaDon) {
     if (dsChuaHD.empty()) return;
 
@@ -487,7 +459,6 @@ void xuLyDongBoSauKhiThemPhong(LinkedList<PhongTro*>& dsChuaHD, QuanLyPhong& qlP
     }
 }
 
-// Chuc nang kiem tra va dong bo cac phong o trang thai Da thue nhung chua co hop dong
 void kiemTraVaDongBoPhongChuaCoHopDong(QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue, QuanLyHopDong& qlHopDong, QuanLyHoaDon& qlHoaDon) {
     xoaManHinh();
     cout << "\n";
@@ -566,9 +537,6 @@ void kiemTraVaDongBoPhongChuaCoHopDong(QuanLyPhong& qlPhong, QuanLyNguoiThue& ql
     dungManHinh();
 }
 
-// ================================================================
-//  CAC MENU CON SAP XEP (THUAT TOAN INTERCHANGE SORT)
-// ================================================================
 void menuSapXepPhong(QuanLyPhong& qlPhong, const QuanLyHopDong& qlHopDong, const QuanLyNguoiThue& qlNguoiThue, const QuanLyHoaDon& qlHoaDon) {
     const MucLuaChon ds[] = {
         {1, "[1]  Theo dien tich phong: Be -> Lon (Tang dan)", ""},
@@ -758,9 +726,6 @@ void menuSapXepHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const 
     }
 }
 
-// ================================================================
-//  1. MENU QUAN LY PHONG TRO
-// ================================================================
 void menuPhongTro(QuanLyPhong& qlPhong, QuanLyHopDong& qlHopDong, QuanLyNguoiThue& qlNguoiThue, QuanLyHoaDon& qlHoaDon) {
     const MucLuaChon ds[] = {
         {1,  "[1]   Them phong tro thuong", ""},
@@ -981,7 +946,7 @@ void menuPhongTro(QuanLyPhong& qlPhong, QuanLyHopDong& qlHopDong, QuanLyNguoiThu
             cout << "\n  ═══ LỌC PHÒNG THEO KHOẢNG GIÁ THUÊ ═══\n\n";
             double xTrieu = nhapSoThuc("➔ Nhap gia toi thieu (trieu dong, vd: 1.5): ", 0.0);
             double yTrieu = nhapSoThuc("➔ Nhap gia toi da (trieu dong, vd: 4.0): ", 0.0);
-            if (xTrieu > yTrieu) swap(xTrieu, yTrieu);
+            if (xTrieu > yTrieu) hoanDoi(xTrieu, yTrieu);
             double giaMin = xTrieu * 1000000.0;
             double giaMax = yTrieu * 1000000.0;
             LinkedList<PhongTro*> dsGia = qlPhong.timPhongTheoKhoangGia(giaMin, giaMax);
@@ -1043,9 +1008,6 @@ void menuPhongTro(QuanLyPhong& qlPhong, QuanLyHopDong& qlHopDong, QuanLyNguoiThu
     }
 }
 
-// ================================================================
-//  2. MENU QUAN LY NGUOI THUE
-// ================================================================
 void menuNguoiThue(QuanLyNguoiThue& qlNguoiThue, const QuanLyHopDong& qlHopDong, const QuanLyPhong& qlPhong, const QuanLyHoaDon& qlHoaDon) {
     const MucLuaChon ds[] = {
         {1, "[1]  Them nguoi thue (Khach hang) moi", ""},
@@ -1200,22 +1162,6 @@ void menuNguoiThue(QuanLyNguoiThue& qlNguoiThue, const QuanLyHopDong& qlHopDong,
     }
 }
 
-void menuNguoiThue(QuanLyNguoiThue& qlNguoiThue, const QuanLyHopDong& qlHopDong) {
-    QuanLyPhong dummyP;
-    QuanLyHoaDon dummyHD;
-    menuNguoiThue(qlNguoiThue, qlHopDong, dummyP, dummyHD);
-}
-
-void menuNguoiThue(QuanLyNguoiThue& qlNguoiThue) {
-    QuanLyHopDong dummyHD;
-    QuanLyPhong dummyP;
-    QuanLyHoaDon dummyHD2;
-    menuNguoiThue(qlNguoiThue, dummyHD, dummyP, dummyHD2);
-}
-
-// ================================================================
-//  3. MENU QUAN LY HOP DONG THUE
-// ================================================================
 void menuHopDong(QuanLyHopDong& qlHopDong, QuanLyPhong& qlPhong, QuanLyNguoiThue& qlNguoiThue, QuanLyHoaDon& qlHoaDon) {
     const MucLuaChon ds[] = {
         {1, "[1]  Lap hop dong thue phong (Tu dong lien ket phong & NT)", ""},
@@ -1251,7 +1197,6 @@ void menuHopDong(QuanLyHopDong& qlHopDong, QuanLyPhong& qlPhong, QuanLyNguoiThue
                     int maPhongLienQuan = hd.getMaPhong();
                     qlHopDong.xoaHopDong(ma);
 
-                    // Dong bo trang thai phong: Neu phong nay khong con hop dong nao khac -> chuyen ve "Con trong"
                     PhongTro* pt = qlPhong.timKiemPhongTro(maPhongLienQuan);
                     if (pt != nullptr) {
                         LinkedList<HopDongThue> dsConLai = qlHopDong.layDanhSachHopDongTheoPhong(maPhongLienQuan);
@@ -1313,9 +1258,6 @@ void menuHopDong(QuanLyHopDong& qlHopDong, QuanLyPhong& qlPhong, QuanLyNguoiThue
     }
 }
 
-// ================================================================
-//  4. MENU QUAN LY HOA DON THANH TOAN
-// ================================================================
 void menuHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const QuanLyNguoiThue& qlNguoiThue, const QuanLyHopDong& qlHopDong) {
     const MucLuaChon ds[] = {
         {1,  "[1]   Them hoa don (Ky thanh toan & chi tiet phong, dien, nuoc)", ""},
@@ -1351,7 +1293,6 @@ void menuHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const QuanLy
                         cout << "\n  --- [Lap hoa don thu " << (i + 1) << "/" << soLuong << "] ---\n";
                     }
 
-                    // Nhap ma hoa don moi khong trung
                     string ma;
                     bool boQua = false;
                     while (true) {
@@ -1378,7 +1319,6 @@ void menuHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const QuanLy
                         continue;
                     }
 
-                    // Nhap ma phong co ton tai va da co hop dong thue
                     int maPhong = 0;
                     PhongTro* pt = nullptr;
                     while (true) {
@@ -1409,7 +1349,6 @@ void menuHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const QuanLy
                         continue;
                     }
 
-                    // Nhap ngay lap hoa don va tu dong xac dinh ky thanh toan, nguoi thue theo hop dong
                     Date ngayLap;
                     int thangTT = 1, namTT = 2026;
                     HopDongThue hdHieuLuc;
@@ -1424,7 +1363,6 @@ void menuHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const QuanLy
                             cout << "  ➔ Ky thanh toan (dong nhat theo thang/nam cua ngay lap): Thang "
                                  << (thangTT < 10 ? "0" : "") << thangTT << "/" << namTT << "\n";
 
-                            // Kiem tra phong co hop dong thue co hieu luc trong ky nay khong
                             hdHieuLuc = qlHopDong.timHopDongTheoPhongVaKy(maPhong, thangTT, namTT);
                             if (hdHieuLuc.getMaHopDong() == 0) {
                                 cout << "  [!] Phong " << maPhong << " khong co hop dong nao co hieu luc trong thang "
@@ -1688,9 +1626,4 @@ void menuHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const QuanLy
             xoaManHinh();
         }
     }
-}
-
-void menuHoaDon(QuanLyHoaDon& qlHoaDon, const QuanLyPhong& qlPhong, const QuanLyNguoiThue& qlNguoiThue) {
-    QuanLyHopDong dummyHD;
-    menuHoaDon(qlHoaDon, qlPhong, qlNguoiThue, dummyHD);
 }

@@ -7,26 +7,25 @@
 
 using namespace std;
 
-// Nap cac file header theo dung thu tu phu thuoc (khong dung ifndef hay pragma once)
 #include "DinhNghia.h"
 #include "LinkedList.h"
 #include "Date.h"
+
 #include "PhongTro.h"
 #include "NguoiThue.h"
 #include "HopDongThue.h"
 #include "HoaDon.h"
+
 #include "QuanLyPhong.h"
 #include "QuanLyNguoiThue.h"
 #include "QuanLyHopDong.h"
 #include "QuanLyHoaDon.h"
+
 #include "DocGhiFile.h"
 #include "DoHoa.h"
 #include "GiaoDien.h"
 #include "Menu.h"
 
-// ================================================================
-//  MAIN
-// ================================================================
 int main() {
     caiDatConsole();
 
@@ -35,11 +34,9 @@ int main() {
     QuanLyHopDong qlHopDong;
     QuanLyHoaDon qlHoaDon;
 
-    // 1. Tu dong doc du lieu tu folder data/ khi bat chuong trinh
     string dirData = timDuongDanThuMucData();
     bool daDocThanhCong = docTatCaDuLieu(qlPhong, qlNguoiThue, qlHopDong, qlHoaDon, dirData);
 
-    // Neu chua co du lieu (chay lan dau), khoi tao du lieu mau va ghi ra file
     if (!daDocThanhCong || qlPhong.layDanhSachPhong().empty()) {
         khoiTaoDuLieuMau(qlPhong, qlNguoiThue, qlHopDong, qlHoaDon);
     }
@@ -103,7 +100,6 @@ int main() {
                 xoaManHinh();
                 break;
             case 0:
-                // Tu dong luu toan bo du lieu truoc khi ket thuc chuong trinh
                 luuTatCaDuLieu(qlPhong, qlNguoiThue, qlHopDong, qlHoaDon, dirData);
                 xoaManHinh();
                 cout << "\n";
